@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mathe-Lernwelt – Grundschule</title>
+  <style>
+    :root{
+      --bg1:#fffbf0;
+      --card:#ffffffcc;
+      --ink:#1c1c1c;
+      --accent:#7c3aed;
+      --accent2:#06b6d4;
+      --accent3:#f59e0b;
+      --good:#22c55e;
+      --bad:#ef4444;
+      --shadow: 0 12px 30px rgba(0,0,0,.12);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans";
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% 10%, #fde68a 0%, transparent 55%),
+        radial-gradient(900px 500px at 90% 15%, #a7f3d0 0%, transparent 55%),
+        radial-gradient(1000px 550px at 60% 90%, #bfdbfe 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg1), #ffffff);
+      min-height:100vh;
+    }
+    header{
+      position:sticky; top:0;
+      backdrop-filter: blur(10px);
+      background: #ffffffb8;
+      border-bottom: 1px solid rgba(0,0,0,.06);
+      z-index: 10;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:14px 16px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px;}
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      background:
+        radial-gradient(circle at 30% 30%, #fff 0 18%, transparent 19%),
+        linear-gradient(135deg, #7c3aed, #06b6d4);
+      box-shadow: var(--shadow);
+    }
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:9px 12px;border-radius:999px;
+      background:#fff;box-shadow: 0 8px 20px rgba(0,0,0,.08);
+      border:1px solid rgba(0,0,0,.06);
+      font-weight:700;
+    }
+    .pill small{font-weight:700;opacity:.7}
+    .btn{
+      cursor:pointer;
+      border:none;
+      padding:12px 14px;
+      border-radius:16px;
+      font-weight:900;
+      letter-spacing:.2px;
+      background:#fff;
+      box-shadow: 0 10px 22px rgba(0,0,0,.12);
+      border:1px solid rgba(0,0,0,.06);
+      transition: transform .08s ease, box-shadow .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px);}
+    .btn:active{transform: translateY(1px); box-shadow: 0 6px 14px rgba(0,0,0,.10);}
+    .btn.primary{background: linear-gradient(135deg, #7c3aed, #06b6d4); color:#fff; border:none;}
+    .btn.warn{background: linear-gradient(135deg, #f59e0b, #fb7185); color:#fff;border:none;}
+    .btn.good{background: linear-gradient(135deg, #22c55e, #06b6d4); color:#fff;border:none;}
+    .btn.bad{background: linear-gradient(135deg, #ef4444, #f59e0b); color:#fff;border:none;}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      padding:18px 16px 28px;
+      max-width:1100px;margin:0 auto;
+    }
+    .card{
+      grid-column: span 12;
+      background:var(--card);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:16px 18px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      background: linear-gradient(135deg, #ffffff, #ffffffaa);
+      border-bottom: 1px dashed rgba(0,0,0,.12);
+    }
+    .card .hd h2{margin:0;font-size:20px;}
+    .card .bd{padding:18px}
+    .row{display:flex;flex-wrap:wrap;gap:12px}
+    .muted{opacity:.75}
+
+    .kachel{
+      flex:1 1 220px; min-width:220px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      border-radius: 20px;
+      padding:16px;
+      box-shadow: 0 10px 18px rgba(0,0,0,.08);
+      position:relative;
+      overflow:hidden;
+    }
+    .kachel::before{
+      content:"";
+      position:absolute;inset:-40px -40px auto auto;
+      width:140px;height:140px;border-radius:40px;
+      transform: rotate(18deg);
+      opacity:.25;
+      background: radial-gradient(circle at 30% 30%, #fff 0 20%, transparent 21%),
+                linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    .kachel h3{margin:0 0 6px;font-size:18px}
+    .kachel p{margin:0 0 12px;line-height:1.25}
+    .kachel .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      font-weight:900;font-size:13px;
+      background:#f3f4f6;
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .badge .dot{width:10px;height:10px;border-radius:99px;background:var(--accent)}
+    .center{display:flex;justify-content:center;align-items:center}
+    .big{font-size:34px;font-weight:1000;letter-spacing:.5px;}
+
+    .taskBox{
+      background:#fff;border:1px solid rgba(0,0,0,.06);
+      border-radius: 22px;padding:16px;
+      box-shadow: 0 12px 24px rgba(0,0,0,.10);
+    }
+    .taskLine{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    .equation{font-size:34px;font-weight:1000;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+    .eqPart{
+      background:#f9fafb;padding:6px 10px;border-radius:14px;
+      border:1px solid rgba(0,0,0,.06);
+      min-width:44px;text-align:center;
+    }
+    input.answer{
+      font-size:22px;font-weight:900;
+      padding:10px 12px;border-radius:16px;
+      border:2px solid rgba(124,58,237,.25);
+      outline:none;width:120px;
+    }
+    input.answer:focus{border-color: var(--accent)}
+    .hint{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+    .toast{
+      margin-top:12px;padding:12px 14px;border-radius:16px;
+      background:#ffffff;border:1px dashed rgba(0,0,0,.14);
+      font-weight:900;display:none;
+    }
+    .toast.show{display:block}
+    .toast.good{border-color: rgba(34,197,94,.45)}
+    .toast.bad{border-color: rgba(239,68,68,.45)}
+
+    .progress{height:12px;border-radius:999px;background:#e5e7eb;overflow:hidden;border:1px solid rgba(0,0,0,.06);}
+    .progress > div{height:100%;width:0%;background: linear-gradient(90deg, #22c55e, #06b6d4, #7c3aed);transition: width .2s ease;}
+
+    /* Plättchen */
+    .chipsWrap{margin-top:14px;display:grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap:12px;}
+    .chipsCard{
+      background:#fff;border:1px solid rgba(0,0,0,.06);
+      border-radius: 18px;padding:12px;
+      box-shadow: 0 10px 18px rgba(0,0,0,.08);
+    }
+    .chipsCard h4{margin:0 0 8px;font-size:14px;opacity:.85}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+    .chip{
+      width:18px;height:18px;border-radius:999px;border:2px solid rgba(0,0,0,.12);
+      background: radial-gradient(circle at 30% 30%, #fff 0 30%, rgba(255,255,255,.4) 31%),
+                linear-gradient(135deg, #fde68a, #fb7185);
+      box-shadow: 0 4px 10px rgba(0,0,0,.10);
+    }
+    .chip.gray{background: linear-gradient(135deg, #d1d5db, #f3f4f6);opacity:.65;}
+    .groupDivider{
+      width:10px;height:18px;border-radius:6px;
+      background:rgba(124,58,237,.22);
+      border:1px dashed rgba(124,58,237,.35);
+      margin:0 2px;
+    }
+
+    /* Wettbewerb */
+    .arena{display:grid;grid-template-columns: 1fr;gap:12px;}
+    @media (min-width:900px){
+      .card.split .bd{display:grid;grid-template-columns: 1.2fr .8fr;gap:14px}
+      .arena{grid-template-columns: 1fr 1fr}
+    }
+    .player{
+      background:#fff;border:1px solid rgba(0,0,0,.06);
+      border-radius: 22px;padding:14px;
+      box-shadow: 0 12px 24px rgba(0,0,0,.10);
+    }
+    .playerHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+    .playerName{font-weight:1000;font-size:18px;display:flex;align-items:center;gap:10px;}
+    .avatar{
+      width:38px;height:38px;border-radius:16px;
+      background: linear-gradient(135deg, #06b6d4, #7c3aed);
+      box-shadow: 0 10px 18px rgba(0,0,0,.12);
+      position:relative;
+    }
+    .avatar::after{content:"";position:absolute;inset:10px;border-radius:12px;background: rgba(255,255,255,.35);}
+    .score{font-weight:1000;padding:8px 10px;border-radius:999px;background:#f3f4f6;border:1px solid rgba(0,0,0,.06);}
+    .turn{
+      border:2px solid rgba(34,197,94,.35);
+      box-shadow: 0 0 0 4px rgba(34,197,94,.10), 0 12px 24px rgba(0,0,0,.10);
+    }
+    .footerNote{text-align:center;opacity:.7;padding:10px 16px 22px;font-weight:700;}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div style="font-size:14px;font-weight:900;opacity:.75;">Mathe-Lernwelt</div>
+            <div style="font-size:18px;font-weight:1000;">Rechnen wie ein Profi! ✨</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="pill" id="crumb"><span style="font-size:18px">🧭</span><small>Start</small></div>
+          <button class="btn" id="btnHome" title="Zurück zum Start">🏠 Start</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid" id="app"></main>
+  <div class="footerNote">Tipp: Mit <b>Enter</b> kannst du Antworten schnell prüfen. ✅</div>
+
+  <script>
+    const POOLS = {
+      g12: {
+        add: {
+          easy: [
+            {a:7,b:2,op:"+",ans:9},{a:5,b:4,op:"+",ans:9},{a:8,b:1,op:"+",ans:9},{a:6,b:3,op:"+",ans:9},
+            {a:9,b:0,op:"+",ans:9},{a:2,b:5,op:"+",ans:7},{a:4,b:7,op:"+",ans:11},{a:3,b:2,op:"+",ans:5},
+            {a:5,b:4,op:"+",ans:9},{a:1,b:8,op:"+",ans:9},
+          ],
+          medium: [
+            {a:8,b:7,op:"+",ans:15},{a:9,b:6,op:"+",ans:15},{a:27,b:8,op:"+",ans:35},{a:46,b:9,op:"+",ans:55},
+            {a:58,b:7,op:"+",ans:65},{a:34,b:8,op:"+",ans:42},{a:65,b:9,op:"+",ans:74},{a:18,b:7,op:"+",ans:25},
+            {a:49,b:6,op:"+",ans:55},{a:72,b:8,op:"+",ans:80},
+          ],
+          hardOps: [
+            {a:7,b:3,op:"?",c:10,ans:"+"},{a:9,b:4,op:"?",c:5,ans:"-"},{a:15,b:6,op:"?",c:21,ans:"+"},
+            {a:18,b:9,op:"?",c:9,ans:"-"},{a:27,b:8,op:"?",c:35,ans:"+"},{a:42,b:7,op:"?",c:35,ans:"-"},
+            {a:56,b:9,op:"?",c:65,ans:"+"},{a:73,b:5,op:"?",c:68,ans:"-"},{a:64,b:8,op:"?",c:72,ans:"+"},
+            {a:90,b:6,op:"?",c:84,ans:"-"},
+          ]
+        },
+        sub: {
+          easy: [
+            {a:9,b:3,op:"-",ans:6},{a:8,b:4,op:"-",ans:4},{a:7,b:2,op:"-",ans:5},{a:6,b:1,op:"-",ans:5},
+            {a:10,b:5,op:"-",ans:5},{a:7,b:4,op:"-",ans:3},{a:5,b:3,op:"-",ans:2},{a:6,b:2,op:"-",ans:4},
+            {a:9,b:6,op:"-",ans:3},{a:19,b:1,op:"-",ans:18},
+          ],
+          medium: [
+            {a:13,b:7,op:"-",ans:6},{a:15,b:8,op:"-",ans:7},{a:34,b:9,op:"-",ans:25},{a:52,b:7,op:"-",ans:45},
+            {a:61,b:8,op:"-",ans:53},{a:43,b:6,op:"-",ans:37},{a:72,b:9,op:"-",ans:63},{a:80,b:7,op:"-",ans:73},
+            {a:94,b:8,op:"-",ans:86},{a:56,b:9,op:"-",ans:47},
+          ],
+          hardOps: [
+            {a:7,b:3,op:"?",c:10,ans:"+"},{a:9,b:4,op:"?",c:5,ans:"-"},{a:15,b:6,op:"?",c:21,ans:"+"},
+            {a:18,b:9,op:"?",c:9,ans:"-"},{a:27,b:8,op:"?",c:35,ans:"+"},{a:42,b:7,op:"?",c:35,ans:"-"},
+            {a:56,b:9,op:"?",c:65,ans:"+"},{a:73,b:5,op:"?",c:68,ans:"-"},{a:64,b:8,op:"?",c:72,ans:"+"},
+            {a:90,b:6,op:"?",c:84,ans:"-"},
+          ]
+        }
+      },
+      g34: {
+        mul: {
+          easy: [
+            {a:3,b:4,op:"×",ans:12},{a:5,b:6,op:"×",ans:30},{a:2,b:8,op:"×",ans:16},{a:7,b:3,op:"×",ans:21},
+            {a:4,b:5,op:"×",ans:20},{a:6,b:4,op:"×",ans:24},{a:9,b:2,op:"×",ans:18},{a:8,b:5,op:"×",ans:40},
+            {a:10,b:3,op:"×",ans:30},{a:7,b:6,op:"×",ans:42},
+          ],
+          medium: [
+            {a:12,b:4,op:"×",ans:48},{a:15,b:6,op:"×",ans:90},{a:18,b:5,op:"×",ans:90},{a:24,b:7,op:"×",ans:168},
+            {a:16,b:8,op:"×",ans:128},{a:23,b:9,op:"×",ans:207},{a:14,b:12,op:"×",ans:168},{a:25,b:11,op:"×",ans:275},
+            {a:32,b:6,op:"×",ans:192},{a:19,b:7,op:"×",ans:133},
+          ],
+          hardOps: [
+            {a:6,b:7,op:"?",c:42,ans:"×"},{a:56,b:8,op:"?",c:7,ans:"÷"},{a:9,b:5,op:"?",c:45,ans:"×"},
+            {a:81,b:9,op:"?",c:9,ans:"÷"},{a:12,b:8,op:"?",c:96,ans:"×"},{a:144,b:12,op:"?",c:12,ans:"÷"},
+            {a:15,b:4,op:"?",c:60,ans:"×"},{a:72,b:6,op:"?",c:12,ans:"÷"},{a:25,b:3,op:"?",c:75,ans:"×"},
+            {a:100,b:10,op:"?",c:10,ans:"÷"},
+          ]
+        },
+        div: {
+          easy: [
+            {a:12,b:3,op:"÷",ans:4},{a:24,b:6,op:"÷",ans:4},{a:16,b:4,op:"÷",ans:4},{a:21,b:7,op:"÷",ans:3},
+            {a:30,b:5,op:"÷",ans:6},{a:18,b:3,op:"÷",ans:6},{a:40,b:8,op:"÷",ans:5},{a:27,b:9,op:"÷",ans:3},
+            {a:36,b:6,op:"÷",ans:6},{a:45,b:5,op:"÷",ans:9},
+          ],
+          medium: [
+            {a:96,b:8,op:"÷",ans:12},{a:84,b:7,op:"÷",ans:12},{a:72,b:6,op:"÷",ans:12},{a:144,b:12,op:"÷",ans:12},
+            {a:108,b:9,op:"÷",ans:12},{a:156,b:12,op:"÷",ans:13},{a:168,b:14,op:"÷",ans:12},{a:225,b:15,op:"÷",ans:15},
+            {a:196,b:14,op:"÷",ans:14},{a:132,b:11,op:"÷",ans:12},
+          ],
+          hardOps: [
+            {a:6,b:7,op:"?",c:42,ans:"×"},{a:56,b:8,op:"?",c:7,ans:"÷"},{a:9,b:5,op:"?",c:45,ans:"×"},
+            {a:81,b:9,op:"?",c:9,ans:"÷"},{a:12,b:8,op:"?",c:96,ans:"×"},{a:144,b:12,op:"?",c:12,ans:"÷"},
+            {a:15,b:4,op:"?",c:60,ans:"×"},{a:72,b:6,op:"?",c:12,ans:"÷"},{a:25,b:3,op:"?",c:75,ans:"×"},
+            {a:100,b:10,op:"?",c:10,ans:"÷"},
+          ]
+        }
+      }
+    };
+
+    const state = {
+      screen: "home",
+      grade: null,
+      topic: null,
+      difficulty: null,
+      queue: [],
+      idx: 0,
+      correct: 0,
+      tries: 0,
+      current: null,
+      comp: {
+        active:false,
+        p1:{name:"Spieler 1", score:0},
+        p2:{name:"Spieler 2", score:0},
+        turn: 1,
+        rounds: 10,
+        asked: 0,
+        ops: [],
+        timerChoice: 30,
+        timeLeft: 30,
+        timerId: null
+      }
+    };
+
+    const app = document.getElementById("app");
+    const crumb = document.getElementById("crumb");
+    document.getElementById("btnHome").addEventListener("click", () => goHome());
+
+    function setCrumb(parts){
+      crumb.innerHTML = `<span style="font-size:18px">🧭</span> <small>${parts.join(" › ")}</small>`;
+    }
+
+    function stopCompTimer(){
+      if(state.comp.timerId){
+        clearInterval(state.comp.timerId);
+        state.comp.timerId = null;
+      }
+    }
+
+    function startCompTimer(){
+      stopCompTimer();
+      state.comp.timeLeft = state.comp.timerChoice;
+
+      const tick = () => {
+        if(state.screen !== "competition" || !state.comp.active){ stopCompTimer(); return; }
+
+        const badge = document.getElementById("timeBadge");
+        if(badge){
+          badge.innerHTML = `⏱️ Zeit: <b>${state.comp.timeLeft}s</b>`;
+          badge.style.background = (state.comp.timeLeft <= 10) ? "#fff7ed" : "#f3f4f6";
+          badge.style.borderColor = (state.comp.timeLeft <= 10) ? "rgba(245,158,11,.55)" : "rgba(0,0,0,.06)";
+        }
+
+        if(state.comp.timeLeft <= 0){
+          timeRanOut();
+          return;
+        }
+        state.comp.timeLeft--;
+      };
+
+      tick();
+      state.comp.timerId = setInterval(tick, 1000);
+    }
+
+    function timeRanOut(){
+      stopCompTimer();
+      showToast("⏰ Zeit vorbei! Kein Punkt. Nächster Spieler!", "bad");
+
+      const c = state.comp;
+      c.asked++;
+      c.turn = (c.turn===1) ? 2 : 1;
+      state.current = (c.asked>=c.rounds) ? null : generateCompQuestion();
+
+      setTimeout(()=>render(), 450);
+    }
+
+    function goHome(){
+      stopCompTimer();
+      state.screen="home";
+      state.grade=null;
+      state.topic=null;
+      state.difficulty=null;
+      state.queue=[]; state.idx=0; state.correct=0; state.tries=0; state.current=null;
+      state.comp.active=false;
+      render();
+    }
+
+    function shuffle(arr){
+      const a=[...arr];
+      for(let i=a.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+      }
+      return a;
+    }
+
+    function pickPool(){
+      const g = state.grade, t = state.topic, d = state.difficulty;
+      if(!g || !t || !d) return [];
+      if(d==="hard"){
+        return (g==="g12") ? POOLS.g12.add.hardOps : POOLS.g34.mul.hardOps;
+      }
+      return POOLS[g][t][d];
+    }
+
+    function nextTask(){
+      state.current = (state.idx >= state.queue.length) ? null : state.queue[state.idx];
+    }
+
+    function gradeLabel(){ return state.grade==="g12" ? "Klasse 1/2" : "Klasse 3/4"; }
+    function topicLabel(){
+      const map = {add:"Addition (+)", sub:"Subtraktion (−)", mul:"Multiplikation (·/×)", div:"Division (: / ÷)", comp:"Wettbewerb 🎮"};
+      return map[state.topic] || "";
+    }
+    function diffLabel(){
+      const map = {easy:"Einfach ⭐", medium:"Mittel ⭐⭐", hard:"Schwer ⭐⭐⭐"};
+      return map[state.difficulty] || "";
+    }
+    function isOpsInsertMode(){ return state.difficulty==="hard"; }
+
+    function normalizeOp(op){
+      if(op==null) return "";
+      const s = String(op).trim();
+      if(s==="x"||s==="X"||s==="*") return "×";
+      if(s==="·") return "×";
+      if(s===":") return "÷";
+      if(s==="/") return "÷";
+      return s;
+    }
+
+    function computeAnswer(q){
+      if(q.op==="+" ) return q.a + q.b;
+      if(q.op==="-" ) return q.a - q.b;
+      if(q.op==="×" ) return q.a * q.b;
+      if(q.op==="÷" ) return q.a / q.b;
+      return null;
+    }
+
+    function card(title, bodyHtml, extraClass=""){
+      const el = document.createElement("section");
+      el.className = `card ${extraClass}`;
+      el.innerHTML = `
+        <div class="hd">
+          <h2>${title}</h2>
+          <div class="row">
+            <button class="btn" onclick="backOne()">⬅️ Zurück</button>
+          </div>
+        </div>
+        <div class="bd">${bodyHtml}</div>
+      `;
+      return el;
+    }
+    function tile(title, desc, variant, onclickStr){
+      return `
+        <div class="kachel">
+          <h3>${title}</h3>
+          <p class="muted">${desc}</p>
+          <div class="actions">
+            <button class="btn ${variant}" onclick="${onclickStr}">Auswählen ✅</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function backOne(){
+      if(state.screen==="mode"){ goHome(); return; }
+      if(state.screen==="difficulty"){ state.screen="mode"; state.topic=null; state.difficulty=null; render(); return; }
+      if(state.screen==="practice"){ state.screen="difficulty"; state.queue=[]; state.idx=0; state.correct=0; state.tries=0; state.current=null; render(); return; }
+      if(state.screen==="compSetup"){ state.screen="mode"; render(); return; }
+      if(state.screen==="competition"){ stopCompTimer(); state.screen="compSetup"; render(); return; }
+      goHome();
+    }
+
+    function selectGrade(g){ state.grade=g; state.screen="mode"; render(); }
+    function selectTopic(t){ state.topic=t; state.screen="difficulty"; render(); }
+    function selectDifficulty(d){ state.difficulty=d; startPractice(); }
+
+    function startPractice(){
+      const pool = pickPool();
+      state.queue = shuffle(pool).slice(0, 10);
+      state.idx = 0;
+      state.correct = 0;
+      state.tries = 0;
+      nextTask();
+      state.screen="practice";
+      render();
+    }
+
+    function showToast(msg, kind){
+      const t = document.getElementById("toast");
+      if(!t) return;
+      t.className = `toast show ${kind||""}`;
+      t.innerHTML = msg;
+      setTimeout(()=>{ t.className="toast"; }, 1400);
+    }
+
+    function render(){
+      app.innerHTML = "";
+
+      if(state.screen==="home"){
+        setCrumb(["Start"]);
+        app.appendChild(card("Willkommen! 🌈", `
+          <div class="row">
+            <div class="kachel">
+              <span class="badge"><span class="dot"></span> Für Einsteiger</span>
+              <h3>Klasse 1/2</h3>
+              <p class="muted">Addition, Subtraktion und ein lustiger Wettbewerb!</p>
+              <div class="actions">
+                <button class="btn primary" onclick="selectGrade('g12')">Los geht’s 🚀</button>
+              </div>
+            </div>
+            <div class="kachel">
+              <span class="badge"><span class="dot" style="background:var(--accent3)"></span> Für Profis</span>
+              <h3>Klasse 3/4</h3>
+              <p class="muted">Multiplikation, Division und Wettbewerb zu zweit!</p>
+              <div class="actions">
+                <button class="btn warn" onclick="selectGrade('g34')">Auf zur Mathe-Mission 🧠</button>
+              </div>
+            </div>
+          </div>
+        `));
+        return;
+      }
+
+      if(state.screen==="mode"){
+        stopCompTimer();
+        setCrumb([gradeLabel(), "Auswahl"]);
+        const is12 = state.grade==="g12";
+        const tiles = is12 ? `
+          <div class="row">
+            ${tile("➕ Addition", "Rechne Plus-Aufgaben.", "primary", `selectTopic('add')`)}
+            ${tile("➖ Subtraktion", "Rechne Minus-Aufgaben.", "warn", `selectTopic('sub')`)}
+            ${tile("🎮 Wettbewerb", "2 Spieler treten gegeneinander an!", "good", `startCompSetup()`)}
+          </div>
+        ` : `
+          <div class="row">
+            ${tile("✖️ Multiplikation", "Mal-Aufgaben üben.", "primary", `selectTopic('mul')`)}
+            ${tile("➗ Division", "Geteilt-Aufgaben üben.", "warn", `selectTopic('div')`)}
+            ${tile("🎮 Wettbewerb", "2 Spieler: Mal & Geteilt!", "good", `startCompSetup()`)}
+          </div>
+        `;
+        app.appendChild(card("Was möchtest du üben?", tiles));
+        return;
+      }
+
+      if(state.screen==="difficulty"){
+        stopCompTimer();
+        setCrumb([gradeLabel(), topicLabel(), "Schwierigkeit"]);
+        const infoHard = state.grade==="g12"
+          ? "Schwer = Setze das richtige Zeichen ein: <b>+</b> oder <b>−</b>."
+          : "Schwer = Setze das richtige Zeichen ein: <b>×</b> oder <b>÷</b>.";
+        app.appendChild(card("Wähle den Schwierigkeitsgrad ⭐", `
+          <div class="row">
+            ${tile("⭐ Einfach", "Leicht starten – ideal zum Warmwerden.", "primary", `selectDifficulty('easy')`)}
+            ${tile("⭐⭐ Mittel", "Mit Übergang / größere Zahlen.", "warn", `selectDifficulty('medium')`)}
+            ${tile("⭐⭐⭐ Schwer", infoHard, "bad", `selectDifficulty('hard')`)}
+          </div>
+        `));
+        return;
+      }
+
+      if(state.screen==="practice"){
+        stopCompTimer();
+        setCrumb([gradeLabel(), topicLabel(), diffLabel()]);
+        renderPractice();
+        return;
+      }
+
+      if(state.screen==="compSetup"){
+        stopCompTimer();
+        setCrumb([gradeLabel(), "Wettbewerb", "Setup"]);
+        renderCompSetup();
+        return;
+      }
+
+      if(state.screen==="competition"){
+        setCrumb([gradeLabel(), "Wettbewerb 🎮"]);
+        renderCompetition();
+        return;
+      }
+    }
+
+    function renderPractice(){
+      const q = state.current;
+      const done = (q==null);
+
+      const progressPct = state.queue.length ? Math.round((state.idx/state.queue.length)*100) : 0;
+
+      let eqHtml = "";
+      let answerType = "number";
+      let placeholder = "Antwort";
+      let helpText = "";
+
+      if(!done){
+        if(isOpsInsertMode()){
+          placeholder = state.grade==="g12" ? "+ oder -" : "× oder ÷";
+          answerType = "text";
+          eqHtml = `
+            <div class="equation">
+              <span class="eqPart">${q.a}</span>
+              <span class="eqPart" style="min-width:56px">?</span>
+              <span class="eqPart">${q.b}</span>
+              <span class="eqPart">=</span>
+              <span class="eqPart">${q.c}</span>
+            </div>
+          `;
+          helpText = `Setze das richtige Zeichen ein.`;
+        } else {
+          eqHtml = `
+            <div class="equation">
+              <span class="eqPart">${q.a}</span>
+              <span class="eqPart">${q.op}</span>
+              <span class="eqPart">${q.b}</span>
+              <span class="eqPart">=</span>
+              <span class="eqPart" style="min-width:64px">?</span>
+            </div>
+          `;
+          helpText = (state.grade==="g12" && state.difficulty==="easy")
+            ? `Nutze die Plättchen unten als Hilfe!`
+            : `Rechne die Aufgabe aus.`;
+        }
+      }
+
+      const mainHtml = `
+        <div class="taskBox">
+          <div class="taskLine">
+            <div style="min-width:260px;flex:1">
+              <div class="badge"><span class="dot"></span> Aufgabe ${Math.min(state.idx+1, state.queue.length)} / ${state.queue.length}</div>
+              <div class="muted" style="margin-top:8px;font-weight:900;">${helpText}</div>
+            </div>
+
+            <div style="flex:2;min-width:260px">
+              ${done ? `<div class="big center">🎉 Fertig! 🎉</div>` : eqHtml}
+            </div>
+
+            <div style="min-width:220px">
+              ${done ? `
+                <div class="center" style="flex-direction:column;gap:10px">
+                  <div class="badge"><span class="dot" style="background:var(--good)"></span> Richtige: ${state.correct}</div>
+                  <div class="badge"><span class="dot" style="background:var(--accent3)"></span> Versuche: ${state.tries}</div>
+                  <button class="btn good" onclick="startPractice()">Nochmal 🔁</button>
+                  <button class="btn" onclick="backOne()">Zur Auswahl ⬅️</button>
+                </div>
+              ` : `
+                <div class="center" style="flex-direction:column;gap:10px;align-items:stretch">
+                  <input class="answer" id="answerInput" type="${answerType}" placeholder="${placeholder}" autocomplete="off" />
+                  <button class="btn primary" onclick="checkAnswer()">Prüfen ✅</button>
+                  <button class="btn" onclick="skipTask()">Überspringen ⏭️</button>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <div class="hint">
+            <div style="flex:1;min-width:240px">
+              <div class="progress"><div style="width:${progressPct}%"></div></div>
+              <div class="muted" style="margin-top:8px;font-weight:900;">Punkte: ${state.correct} ✅</div>
+            </div>
+            <div class="toast" id="toast"></div>
+          </div>
+
+          ${renderChipsHelpIfNeeded()}
+        </div>
+      `;
+
+      app.appendChild(card("Übungsaufgaben ✏️", mainHtml, "split"));
+
+      setTimeout(() => {
+        const input = document.getElementById("answerInput");
+        if(input){
+          input.focus();
+          input.addEventListener("keydown", (e)=>{ if(e.key==="Enter") checkAnswer(); });
+        }
+      }, 0);
+    }
+
+    function renderChipsHelpIfNeeded(){
+      if(state.grade!=="g12" || state.difficulty!=="easy" || isOpsInsertMode() || !state.current) return "";
+      const q = state.current;
+      return `
+        <div class="chipsWrap">
+          <div class="chipsCard">
+            <h4>Plättchen für ${q.a}</h4>
+            <div class="chips">${chipsHtml(q.a,false)}</div>
+          </div>
+          <div class="chipsCard">
+            <h4>${q.op==="+" ? `Dazu ${q.b}` : `Davon weg ${q.b}`}</h4>
+            <div class="chips">${chipsHtml(q.b, q.op==="-" )}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function chipsHtml(n, gray){
+      let html = "";
+      for(let i=1;i<=n;i++){
+        if(i>1 && (i-1)%5===0) html += `<span class="groupDivider"></span>`;
+        html += `<span class="chip ${gray?'gray':''}"></span>`;
+      }
+      if(n===0) html = `<span class="muted" style="font-weight:900;">(0 Plättchen)</span>`;
+      return html;
+    }
+
+    function checkAnswer(){
+      const input = document.getElementById("answerInput");
+      if(!input || !state.current) return;
+
+      const q = state.current;
+      state.tries++;
+
+      if(isOpsInsertMode()){
+        const user = normalizeOp(input.value);
+        const correct = normalizeOp(q.ans);
+        if(user === correct){
+          state.correct++;
+          showToast("Super! 🎉 Das stimmt!", "good");
+          advance();
+        } else {
+          showToast(`Fast! Tipp: Es ist <b>${correct}</b> 🙂`, "bad");
+          input.select();
+        }
+        return;
+      }
+
+      const userVal = Number(input.value);
+      if(Number.isNaN(userVal)){ showToast("Bitte eine Zahl eingeben 🙂", "bad"); return; }
+
+      const correct = q.ans ?? computeAnswer(q);
+      if(userVal === correct){
+        state.correct++;
+        showToast("Richtig! ⭐", "good");
+        advance();
+      } else {
+        showToast(`Noch nicht. Lösung: <b>${correct}</b> 🙂`, "bad");
+        input.select();
+      }
+    }
+
+    function advance(){ state.idx++; nextTask(); render(); }
+    function skipTask(){ state.idx++; nextTask(); render(); }
+
+    function startCompSetup(){
+      state.topic="comp";
+      state.screen="compSetup";
+      state.comp.active=false;
+      state.comp.p1={name:"Spieler 1", score:0};
+      state.comp.p2={name:"Spieler 2", score:0};
+      state.comp.turn=1;
+      state.comp.rounds=10;
+      state.comp.asked=0;
+      state.comp.ops = (state.grade==="g12") ? ["add","sub"] : ["mul","div"];
+      state.comp.timerChoice = 30;
+      state.comp.timeLeft = 30;
+      stopCompTimer();
+      render();
+    }
+
+    function setTimerChoice(sec){
+      state.comp.timerChoice = sec;
+      state.comp.timeLeft = sec;
+    }
+
+    function renderCompSetup(){
+      const opsLabel = (state.grade==="g12") ? "Addition & Subtraktion" : "Multiplikation & Division";
+
+      app.appendChild(card("Wettbewerb einrichten 🎮", `
+        <div class="row">
+          <div class="kachel" style="flex:1 1 320px;min-width:280px">
+            <h3>Spieler</h3>
+            <p class="muted">Gebt eure Namen ein (oder lasst es so).</p>
+            <div class="row" style="margin-top:10px">
+              <input id="p1name" class="answer" style="width:100%" value="${escapeHtml(state.comp.p1.name)}"/>
+              <input id="p2name" class="answer" style="width:100%" value="${escapeHtml(state.comp.p2.name)}"/>
+            </div>
+          </div>
+
+          <div class="kachel" style="flex:1 1 320px;min-width:280px">
+            <h3>Runden</h3>
+            <p class="muted">Wie viele Aufgaben soll es geben?</p>
+            <div class="row" style="margin-top:10px;align-items:center">
+              <input id="rounds" class="answer" type="number" min="5" max="30" value="${state.comp.rounds}" />
+              <span class="badge"><span class="dot" style="background:var(--accent3)"></span> ${opsLabel}</span>
+            </div>
+
+            <p class="muted" style="margin-top:10px;font-weight:900;">Timer pro Aufgabe:</p>
+            <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:6px">
+              <label class="badge" style="cursor:pointer">
+                <input type="radio" name="timer" value="30" ${state.comp.timerChoice===30?'checked':''} onchange="setTimerChoice(30)" />
+                30 Sekunden
+              </label>
+              <label class="badge" style="cursor:pointer">
+                <input type="radio" name="timer" value="50" ${state.comp.timerChoice===50?'checked':''} onchange="setTimerChoice(50)" />
+                50 Sekunden
+              </label>
+            </div>
+
+            <p class="muted" style="margin-top:10px;font-weight:800;">
+              Wenn die Zeit abläuft, ist der Zug vorbei.
+            </p>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:flex-end;margin-top:10px">
+          <button class="btn good" onclick="beginCompetition()">Start! 🚀</button>
+        </div>
+      `));
+    }
+
+    function beginCompetition(){
+      state.comp.p1.name = document.getElementById("p1name")?.value?.trim() || "Spieler 1";
+      state.comp.p2.name = document.getElementById("p2name")?.value?.trim() || "Spieler 2";
+      state.comp.rounds = clamp(parseInt(document.getElementById("rounds")?.value || "10",10), 5, 30);
+
+      state.comp.p1.score=0; state.comp.p2.score=0;
+      state.comp.turn=1; state.comp.asked=0;
+      state.comp.active=true;
+
+      state.current = generateCompQuestion();
+      state.screen="competition";
+      render();
+    }
+
+    function generateCompQuestion(){
+      const ops = state.comp.ops;
+      const chosen = ops[Math.floor(Math.random()*ops.length)];
+
+      if(state.grade==="g12"){
+        const pool = (Math.random()<0.45) ? POOLS.g12[chosen].medium : POOLS.g12[chosen].easy;
+        return {...pool[Math.floor(Math.random()*pool.length)]};
+      } else {
+        const pool = (Math.random()<0.55) ? POOLS.g34[chosen].medium : POOLS.g34[chosen].easy;
+        return {...pool[Math.floor(Math.random()*pool.length)]};
+      }
+    }
+
+    function renderCompetition(){
+      const c = state.comp;
+      const done = c.asked >= c.rounds;
+      const q = state.current;
+      const eq = q ? `${q.a} ${q.op} ${q.b} = ?` : "";
+
+      app.appendChild(card("Wettbewerb 🎮 – Wer gewinnt?", `
+        <div class="arena">
+          <div class="player ${c.turn===1 && !done ? 'turn':''}">
+            <div class="playerHead">
+              <div class="playerName"><span class="avatar"></span> ${escapeHtml(c.p1.name)}</div>
+              <div class="score">🏆 ${c.p1.score}</div>
+            </div>
+            <div class="muted" style="font-weight:900;">${c.turn===1 && !done ? "Du bist dran!" : "Warte..."}</div>
+          </div>
+
+          <div class="player ${c.turn===2 && !done ? 'turn':''}">
+            <div class="playerHead">
+              <div class="playerName"><span class="avatar" style="background:linear-gradient(135deg,#f59e0b,#fb7185)"></span> ${escapeHtml(c.p2.name)}</div>
+              <div class="score">🏆 ${c.p2.score}</div>
+            </div>
+            <div class="muted" style="font-weight:900;">${c.turn===2 && !done ? "Du bist dran!" : "Warte..."}</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="taskBox">
+          ${done ? `
+            <div class="big center">🎉 Spiel vorbei! 🎉</div>
+            <div class="center" style="gap:12px;flex-wrap:wrap;margin-top:10px">
+              <div class="badge"><span class="dot" style="background:var(--good)"></span> ${escapeHtml(c.p1.name)}: ${c.p1.score}</div>
+              <div class="badge"><span class="dot" style="background:var(--accent3)"></span> ${escapeHtml(c.p2.name)}: ${c.p2.score}</div>
+            </div>
+            <div class="center" style="margin-top:12px;gap:10px;flex-wrap:wrap">
+              <div class="badge"><span class="dot" style="background:var(--accent)"></span> ${winnerText()}</div>
+            </div>
+            <div class="center" style="margin-top:12px;gap:10px;flex-wrap:wrap">
+              <button class="btn good" onclick="beginCompetition()">Nochmal spielen 🔁</button>
+              <button class="btn" onclick="backOne()">Zurück ⬅️</button>
+            </div>
+          ` : `
+            <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <div class="badge"><span class="dot"></span> Runde ${c.asked+1} / ${c.rounds}</div>
+              <div class="badge" id="timeBadge">⏱️ Zeit: <b>${c.timeLeft}s</b></div>
+            </div>
+
+            <div class="center" style="margin-top:10px">
+              <div class="equation"><span class="eqPart">${escapeHtml(eq)}</span></div>
+            </div>
+            <div class="center" style="margin-top:10px;gap:10px;flex-wrap:wrap">
+              <input class="answer" id="compAnswer" type="number" inputmode="numeric" placeholder="Antwort" />
+              <button class="btn primary" onclick="submitComp()">Antwort prüfen ✅</button>
+              <button class="btn" onclick="skipComp()">Überspringen ⏭️</button>
+            </div>
+            <div class="toast" id="toast"></div>
+          `}
+        </div>
+      `, "split"));
+
+      setTimeout(()=>{
+        const inp = document.getElementById("compAnswer");
+        if(inp){
+          inp.focus();
+          inp.addEventListener("keydown",(e)=>{ if(e.key==="Enter") submitComp(); });
+        }
+        if(!done) startCompTimer(); else stopCompTimer();
+      },0);
+    }
+
+    function submitComp(){
+      const c = state.comp;
+      if(!c.active || c.asked>=c.rounds) return;
+
+      const val = Number(document.getElementById("compAnswer")?.value);
+      if(Number.isNaN(val)){ showToast("Bitte eine Zahl eingeben 🙂", "bad"); return; }
+
+      stopCompTimer();
+
+      const correct = state.current.ans ?? computeAnswer(state.current);
+      const ok = (val===correct);
+
+      if(ok){
+        if(c.turn===1) c.p1.score++; else c.p2.score++;
+        showToast("Richtig! ⭐ Punkt!", "good");
+      } else {
+        showToast(`Leider falsch. Lösung: <b>${correct}</b>`, "bad");
+      }
+
+      c.asked++;
+      c.turn = (c.turn===1) ? 2 : 1;
+      state.current = (c.asked>=c.rounds) ? null : generateCompQuestion();
+
+      setTimeout(()=>render(), 250);
+    }
+
+    function skipComp(){
+      const c = state.comp;
+      if(!c.active || c.asked>=c.rounds) return;
+
+      stopCompTimer();
+      showToast("Okay, weiter! ⏭️", "");
+
+      c.asked++;
+      c.turn = (c.turn===1) ? 2 : 1;
+      state.current = (c.asked>=c.rounds) ? null : generateCompQuestion();
+
+      setTimeout(()=>render(), 150);
+    }
+
+    function winnerText(){
+      const c = state.comp;
+      if(c.p1.score>c.p2.score) return `Gewinner: ${c.p1.name} 🥳`;
+      if(c.p2.score>c.p1.score) return `Gewinner: ${c.p2.name} 🥳`;
+      return "Unentschieden! 🤝";
+    }
+
+    function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+    function escapeHtml(s){
+      return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+    }
+
+    window.selectGrade = selectGrade;
+    window.selectTopic = selectTopic;
+    window.selectDifficulty = selectDifficulty;
+    window.startCompSetup = startCompSetup;
+    window.beginCompetition = beginCompetition;
+    window.setTimerChoice = setTimerChoice;
+    window.checkAnswer = checkAnswer;
+    window.skipTask = skipTask;
+    window.backOne = backOne;
+    window.submitComp = submitComp;
+    window.skipComp = skipComp;
+
+    render();
+  </script>
+</body>
+</html>
